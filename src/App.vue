@@ -2,7 +2,7 @@
 	import TzCard from './components/Tz/Card.vue';
 
 	import { Card } from './components/Tz/Card.vue';
-	import { TzDate } from '@/utils/datetime';
+	import { TzDate, TzTimezones } from '@/utils/datetime';
 
 	import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
@@ -48,6 +48,12 @@
 				date.value = new Date();
 			}, 1000);
 	  	}, 1000 - date.value.getMilliseconds());
+
+	  	cards.value.push(new Card('New York', TzTimezones.EST));
+		cards.value.push(new Card('Los Angeles', TzTimezones.PST));
+		cards.value.push(new Card('Chicago', TzTimezones.CST_CENTRAL));
+		cards.value.push(new Card('London', TzTimezones.GMT));
+		cards.value.push(new Card('Tokyo', TzTimezones.JST));
 	});
 	
 	onBeforeUnmount(() => {

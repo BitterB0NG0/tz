@@ -15,7 +15,7 @@ export default defineConfig({
     viteSingleFile(),
   ],
   build: {
-    outDir: 'docs/dist'
+    outDir: 'docs'
   },
   resolve: {
     alias: {
